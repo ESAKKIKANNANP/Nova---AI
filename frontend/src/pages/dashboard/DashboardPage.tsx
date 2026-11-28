@@ -48,14 +48,14 @@ export default function DashboardPage() {
   }, []);
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto pb-12">
+    <div className="space-y-8 max-w-7xl mx-auto pb-12">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Autonomous Data Scientist</h1>
-          <p className="text-neutral-400 mt-1">Upload a dataset and let AI uncover the insights.</p>
+          <h1 className="text-3xl font-bold tracking-tight">Autonomous Data Scientist</h1>
+          <p className="text-muted-foreground mt-1">Upload a dataset and let AI uncover business intelligence and ML models.</p>
         </div>
         {activeJobId && (
-          <div className="flex items-center gap-2 text-sm font-medium px-3 py-1.5 bg-blue-950/30 text-blue-400 rounded-full border border-blue-900/50">
+          <div className="flex items-center gap-2 text-sm font-medium px-3 py-1.5 bg-indigo-500/10 text-indigo-500 rounded-full border border-indigo-500/20">
             <Activity className="w-4 h-4 animate-pulse" />
             Session Active
           </div>

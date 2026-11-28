@@ -25,11 +25,11 @@ help:
 	@echo ""
 
 install:
-	cd $(BACKEND_DIR) && uv sync
+	cd $(BACKEND_DIR) && uv sync --active
 	cd $(FRONTEND_DIR) && npm install
 
 backend:
-	cd $(BACKEND_DIR) && env ENV=development DEBUG=true DATABASE_URL=sqlite:///./dev.db ASYNC_DATABASE_URL=sqlite+aiosqlite:///./dev.db uv run uvicorn main:app --host 127.0.0.1 --port 8000
+	cd $(BACKEND_DIR) && env ENV=development DEBUG=true DATABASE_URL=sqlite:///./dev.db ASYNC_DATABASE_URL=sqlite+aiosqlite:///./dev.db uv run --active uvicorn main:app --host 127.0.0.1 --port 8000
 
 frontend:
 	cd $(FRONTEND_DIR) && npm run dev -- --host 127.0.0.1

@@ -19,7 +19,23 @@ export function AnalysisProgressCard({ jobId }: { jobId: string }) {
   const { data, isLoading, isError } = useAnalysisStatus(jobId);
 
   if (isLoading) return <Card className="p-6 text-center animate-pulse bg-neutral-900 border-neutral-800"><p className="text-neutral-400">Connecting to orchestration engine...</p></Card>;
-  if (isError) return <Card className="p-6 text-center bg-red-950/20 border-red-900"><p className="text-red-400">Failed to load status.</p></Card>;
+  if (isError) {
+    return (
+      <Card className="max-w-3xl mx-auto p-6 text-center bg-neutral-900/60 border-neutral-800">
+        <p className="text-neutral-300 font-medium">Previous session job expired or server restarted.</p>
+        <p className="text-xs text-neutral-500 mt-1 mb-4">Job ID: {jobId}</p>
+        <button
+          onClick={() => {
+            sessionStorage.removeItem('autods_active_job_id');
+            window.location.reload();
+          }}
+          className="px-4 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition-colors"
+        >
+          Start New Analysis
+        </button>
+      </Card>
+    );
+  }
 
   const currentNode = data?.current_node || 'planner_node';
   const isComplete = data?.is_complete;
